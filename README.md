@@ -1,3 +1,5 @@
+<img width="1197" height="644" alt="image" src="https://github.com/user-attachments/assets/5ff22d25-3b56-4580-9519-e8ddf66767bc" />
+
 # Signal
 
 The menus of a small game, SIGNAL, made with [AbyssEngine](https://abyssengine.net) to show an
