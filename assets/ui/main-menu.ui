@@ -1,0 +1,741 @@
+{
+  "abyssScene": 14,
+  "ui": {
+    "class": "MainMenu"
+  },
+  "assets": [],
+  "entities": [
+    {
+      "id": 91000000000001,
+      "name": "Screen",
+      "components": {
+        "Node": {},
+        "UiClasses": "screen",
+        "UiStyleSheets": {
+          "sheets": [
+            {
+              "css": "ui/main-menu.css",
+              "guid": "eb4002199c2b421d86a909e96f1fc62b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 35079877033030,
+      "name": "Grid",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "grid"
+      }
+    },
+    {
+      "id": 207769938713122,
+      "name": "Grid Down 1",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 80
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 233505648539988,
+      "name": "Grid Down 2",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 160
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 223111011042664,
+      "name": "Grid Down 3",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 240
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 15216583266461,
+      "name": "Grid Down 4",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 320
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 187807541957689,
+      "name": "Grid Down 5",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 400
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 239284331329386,
+      "name": "Grid Down 6",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 480
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 81768982278385,
+      "name": "Grid Down 7",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 560
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 252721459407692,
+      "name": "Grid Down 8",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 640
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 47806121775280,
+      "name": "Grid Down 9",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 720
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 168442670842375,
+      "name": "Grid Down 10",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 800
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 212877749287561,
+      "name": "Grid Down 11",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 880
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 158237780957623,
+      "name": "Grid Down 12",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 960
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 90911634640546,
+      "name": "Grid Down 13",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1040
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 120432948742879,
+      "name": "Grid Down 14",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1120
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 25121788508067,
+      "name": "Grid Down 15",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1200
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 92848838841982,
+      "name": "Grid Down 16",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1280
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 253086190501931,
+      "name": "Grid Down 17",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1360
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 4050684103617,
+      "name": "Grid Down 18",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1440
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 68615754574764,
+      "name": "Grid Down 19",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1520
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 173410847314324,
+      "name": "Grid Down 20",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1600
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 113457438224642,
+      "name": "Grid Down 21",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1680
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 203758695422044,
+      "name": "Grid Down 22",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1760
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 45646974630154,
+      "name": "Grid Down 23",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "left": {
+            "Px": 1840
+          }
+        },
+        "UiClasses": "grid-line grid-down"
+      }
+    },
+    {
+      "id": 16950675507221,
+      "name": "Grid Across 1",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 80
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 216793689817399,
+      "name": "Grid Across 2",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 160
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 137911770219845,
+      "name": "Grid Across 3",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 240
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 155069549101232,
+      "name": "Grid Across 4",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 320
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 116450880953125,
+      "name": "Grid Across 5",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 400
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 70332380168693,
+      "name": "Grid Across 6",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 480
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 183475611132240,
+      "name": "Grid Across 7",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 560
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 38613422840466,
+      "name": "Grid Across 8",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 640
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 61873353992420,
+      "name": "Grid Across 9",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 720
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 208821586717619,
+      "name": "Grid Across 10",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 800
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 35579245069547,
+      "name": "Grid Across 11",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 880
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 130672112649402,
+      "name": "Grid Across 12",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 960
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 64649021398302,
+      "name": "Grid Across 13",
+      "parent": 1,
+      "components": {
+        "Node": {
+          "position_type": "Absolute",
+          "top": {
+            "Px": 1040
+          }
+        },
+        "UiClasses": "grid-line grid-across"
+      }
+    },
+    {
+      "id": 223872313493788,
+      "name": "Sweep",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "sweep"
+      }
+    },
+    {
+      "id": 229900916685678,
+      "name": "Corner Top Left",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "corner corner-top-left"
+      }
+    },
+    {
+      "id": 168201264730926,
+      "name": "Corner Top Right",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "corner corner-top-right"
+      }
+    },
+    {
+      "id": 92148819835747,
+      "name": "Corner Bottom Left",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "corner corner-bottom-left"
+      }
+    },
+    {
+      "id": 118710825110492,
+      "name": "Corner Bottom Right",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "corner corner-bottom-right"
+      }
+    },
+    {
+      "id": 91000000000008,
+      "name": "Title Block",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "title-block"
+      }
+    },
+    {
+      "id": 91000000000009,
+      "name": "Title",
+      "parent": 43,
+      "components": {
+        "Text": "SIGNAL",
+        "UiClasses": "title"
+      }
+    },
+    {
+      "id": 156423229238028,
+      "name": "Rule",
+      "parent": 43,
+      "components": {
+        "Node": {},
+        "UiClasses": "rule"
+      }
+    },
+    {
+      "id": 91000000000010,
+      "name": "Tagline",
+      "parent": 43,
+      "components": {
+        "Text": "SECTOR 7 // STANDING BY",
+        "UiClasses": "tagline"
+      }
+    },
+    {
+      "id": 91000000000011,
+      "name": "Menu",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "menu"
+      }
+    },
+    {
+      "id": 91000000000012,
+      "name": "Play",
+      "parent": 47,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "button"
+      }
+    },
+    {
+      "id": 91000000000013,
+      "name": "Play Label",
+      "parent": 48,
+      "components": {
+        "Text": "CONTINUE",
+        "UiClasses": "button-label"
+      }
+    },
+    {
+      "id": 91000000000014,
+      "name": "Levels",
+      "parent": 47,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "button"
+      }
+    },
+    {
+      "id": 91000000000015,
+      "name": "Levels Label",
+      "parent": 50,
+      "components": {
+        "Text": "LEVEL SELECT",
+        "UiClasses": "button-label"
+      }
+    },
+    {
+      "id": 91000000000016,
+      "name": "Settings",
+      "parent": 47,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "button"
+      }
+    },
+    {
+      "id": 91000000000017,
+      "name": "Settings Label",
+      "parent": 52,
+      "components": {
+        "Text": "SETTINGS",
+        "UiClasses": "button-label"
+      }
+    },
+    {
+      "id": 91000000000018,
+      "name": "Quit",
+      "parent": 47,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "button quiet"
+      }
+    },
+    {
+      "id": 91000000000019,
+      "name": "Quit Label",
+      "parent": 54,
+      "components": {
+        "Text": "QUIT",
+        "UiClasses": "button-label"
+      }
+    },
+    {
+      "id": 250657808529705,
+      "name": "Status",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "status"
+      }
+    },
+    {
+      "id": 248481193413122,
+      "name": "Status Dot",
+      "parent": 56,
+      "components": {
+        "Node": {},
+        "UiClasses": "status-dot"
+      }
+    },
+    {
+      "id": 279110571868924,
+      "name": "Status Text",
+      "parent": 56,
+      "components": {
+        "Node": {},
+        "Text": "UPLINK ONLINE",
+        "UiClasses": "status-text"
+      }
+    },
+    {
+      "id": 91000000000020,
+      "name": "Credit",
+      "parent": 0,
+      "components": {
+        "Text": "An example of Abyss Engine style sheets",
+        "UiClasses": "credit"
+      }
+    }
+  ]
+}

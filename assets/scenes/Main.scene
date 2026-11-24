@@ -11,22 +11,35 @@
         "Projection": {
           "": {
             "Orthographic": {
-              "near": -1000.0,
-              "far": 1000.0,
+              "near": -1000,
+              "far": 1000,
               "viewport_origin": [
                 0.5,
                 0.5
               ],
               "scaling_mode": {
                 "FixedVertical": {
-                  "viewport_height": 10.0
+                  "viewport_height": 10
                 }
               },
-              "scale": 1.0
+              "scale": 1
             }
           }
         },
         "AudioListener": {}
+      }
+    },
+    {
+      "id": 251195779520400,
+      "name": "Title Screen",
+      "components": {
+        "UiDocument": {
+          "document": {
+            "ui": "ui/main-menu.ui",
+            "guid": "ac57b5e252c29d99026a7a3a3efa4572"
+          },
+          "modal": true
+        }
       }
     }
   ]

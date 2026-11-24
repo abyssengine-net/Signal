@@ -1,0 +1,13 @@
+{
+  "abyssUi": 1,
+  "theme": {
+    "css": "ui/theme.css",
+    "guid": "698551052ac5c4eb4321912d887f7947"
+  },
+  "reference": {
+    "width": 1920,
+    "height": 1080,
+    "matchHeight": 1,
+    "scaled": true
+  }
+}

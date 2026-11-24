@@ -1,0 +1,349 @@
+/* SIGNAL's theme: its colors, its font, and how every control looks and moves, beneath each
+   document's own sheet. Motion here is quick and exact: things slide a short way and stop, with no
+   overshoot. Every move in the game is here or in a document's sheet; the code only adds and removes
+   classes. */
+
+@font-face { font-family: "Chakra Petch"; src: url("/fonts/ChakraPetch/ChakraPetch-Medium.ttf"); }
+@font-face { font-family: "Chakra Petch SemiBold"; src: url("/fonts/ChakraPetch/ChakraPetch-SemiBold.ttf"); }
+@font-face { font-family: "Chakra Petch Bold"; src: url("/fonts/ChakraPetch/ChakraPetch-Bold.ttf"); }
+
+* { font-family: "Chakra Petch"; }
+
+:root {
+    --amber: #ffb547;
+    --amber-deep: #6b4f1d;
+    --night: #0e141c;
+    --panel: #141d28;
+    --field: #1b2633;
+    --edge: #2b3b4d;
+    --groove: #24313f;
+    --text: #d6dee8;
+    --muted: #aebbc9;
+    --dim: #6f8196;
+    --white: #ffffff;
+}
+
+/* A button is a line of the list: it steps right under the pointer, an amber edge lighting up at its
+   left, and its words turn white. */
+
+.button {
+    display: flex;
+    align-items: center;
+    padding: 14px 28px;
+    border-left-width: 6px;
+    border-color: #ffb54700;
+    background-color: #ffffff00;
+    transition: translate 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s,
+        border-color 0.15s, scale 0.1s;
+}
+
+.button:hover {
+    translate: 22px 0px;
+    border-color: var(--amber);
+    background-color: #ffffff0d;
+}
+
+.button:active {
+    scale: 0.98;
+}
+
+.button:focus-visible {
+    outline-width: 3px;
+    outline-color: var(--amber);
+    outline-offset: 4px;
+}
+
+.button-label {
+    font-family: "Chakra Petch SemiBold";
+    font-size: 40px;
+    letter-spacing: 5px;
+    color: var(--muted);
+    transition: color 0.15s;
+}
+
+.button:hover .button-label {
+    color: var(--white);
+}
+
+.button.quiet .button-label {
+    color: var(--dim);
+}
+
+.button.quiet:hover .button-label {
+    color: var(--text);
+}
+
+/* A toggle is a square switch: its knob slides across and turns amber, its track darkens to amber. */
+
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0px;
+}
+
+.toggle:focus-visible {
+    outline-width: 3px;
+    outline-color: var(--amber);
+    outline-offset: 6px;
+}
+
+.toggle-label {
+    font-size: 32px;
+    color: var(--text);
+}
+
+.toggle-box {
+    width: 84px;
+    height: 42px;
+    border-radius: 6px;
+    background-color: var(--groove);
+    transition: background-color 0.15s;
+}
+
+.toggle-knob {
+    width: 30px;
+    height: 30px;
+    margin: 6px;
+    border-radius: 4px;
+    background-color: #8494a6;
+    transition: translate 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s;
+}
+
+.toggle:checked .toggle-box {
+    background-color: var(--amber-deep);
+}
+
+.toggle:checked .toggle-knob {
+    translate: 42px 0px;
+    background-color: var(--amber);
+}
+
+/* A slider is a groove with a square handle, which grows under the pointer and more as it is held. */
+
+.slider {
+    width: 420px;
+    height: 32px;
+}
+
+.slider:focus-visible {
+    outline-width: 3px;
+    outline-color: var(--amber);
+    outline-offset: 6px;
+}
+
+.slider-rail {
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 13px;
+    height: 6px;
+    background-color: var(--groove);
+}
+
+.slider-track {
+    position: absolute;
+    left: 0px;
+    right: 32px;
+    top: 0px;
+    bottom: 0px;
+}
+
+.slider-handle {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background-color: var(--amber);
+    transition: scale 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.slider:hover .slider-handle {
+    scale: 1.12;
+}
+
+.slider:active .slider-handle {
+    scale: 1.3;
+}
+
+/* A dropdown's arrow turns over as it opens, and its list unfolds from its top edge, quickly. A long
+   list shows a thin amber scrollbar. */
+
+.dropdown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 420px;
+    height: 60px;
+    padding: 0px 22px;
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 4px;
+    background-color: var(--field);
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.dropdown:hover {
+    background-color: #223042;
+    border-color: #3d5268;
+}
+
+.dropdown:focus-visible {
+    outline-width: 3px;
+    outline-color: var(--amber);
+    outline-offset: 4px;
+}
+
+.dropdown-label {
+    font-size: 30px;
+    color: var(--text);
+}
+
+.dropdown-arrow {
+    width: 14px;
+    height: 14px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-color: var(--amber);
+    rotate: 45deg;
+    transition: rotate 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dropdown.open .dropdown-arrow {
+    rotate: 225deg;
+}
+
+.dropdown-list {
+    position: absolute;
+    flex-direction: column;
+    row-gap: 2px;
+    overflow-y: scroll;
+    padding: 6px;
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 4px;
+    background-color: var(--panel);
+    box-shadow: 0px 18px 40px #000000aa;
+    max-height: 320px;
+    transform-origin: top;
+    scrollbar-color: #ffb547aa transparent;
+    scrollbar-width: thin;
+}
+
+.dropdown-list.under {
+    animation: unfold 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes unfold {
+    from { opacity: 0; scale: 1 0.8; }
+}
+
+.dropdown-option {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border-radius: 2px;
+    font-size: 28px;
+    color: var(--muted);
+    transition: background-color 0.12s, color 0.12s;
+}
+
+.dropdown-option:hover {
+    background-color: #ffffff0f;
+    color: var(--white);
+}
+
+.dropdown-option:checked {
+    color: var(--amber);
+}
+
+.dropdown-option:focus-visible {
+    background-color: #ffb54733;
+}
+
+.dropdown-list.centered {
+    width: 80vw;
+    max-width: 600px;
+    max-height: 70vh;
+}
+
+.dropdown-backdrop {
+    background-color: #05080ccc;
+}
+
+/* A panel over the title screen: the screen behind it darkens, the panel slides in a short way from
+   the left as it fades in, and as it closes it plays the same backwards before it is hidden. Its
+   visibility waits for its transition to end, so it stays seen while it goes, then takes no clicks. */
+
+.overlay {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    transition: visibility 0.22s;
+}
+
+.overlay.open {
+    visibility: visible;
+}
+
+.backdrop {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: #05080ccc;
+    opacity: 0;
+    transition: opacity 0.18s;
+}
+
+.overlay.open > .backdrop {
+    opacity: 1;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+    padding: 44px 56px;
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 4px;
+    background-color: var(--panel);
+    box-shadow: 0px 24px 60px #000000aa;
+    opacity: 0;
+    translate: -90px 0px;
+    transition: opacity 0.18s, translate 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.overlay.open > .card {
+    opacity: 1;
+    translate: 0px 0px;
+}
+
+.card-title {
+    font-family: "Chakra Petch Bold";
+    font-size: 52px;
+    letter-spacing: 8px;
+    color: var(--amber);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+    column-gap: 24px;
+}
+
+/* Reduce Motion, from Settings: every move ends where it would, at once. */
+
+.reduce-motion * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+}

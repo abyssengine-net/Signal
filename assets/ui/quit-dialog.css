@@ -1,0 +1,20 @@
+/* The quit dialog drops a short way from above, rather than from the side as the other panels come,
+   as a question that stops the game. */
+
+.dialog {
+    align-items: flex-start;
+    translate: 0px -60px;
+    transition: opacity 0.15s, translate 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dialog-text {
+    font-size: 32px;
+    color: #aebbc9;
+}
+
+.dialog-buttons {
+    display: flex;
+    align-self: flex-end;
+    column-gap: 12px;
+    padding-top: 8px;
+}

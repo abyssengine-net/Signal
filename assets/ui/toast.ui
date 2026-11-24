@@ -1,0 +1,52 @@
+{
+  "abyssScene": 14,
+  "ui": {
+    "class": "Toast"
+  },
+  "assets": [],
+  "entities": [
+    {
+      "id": 97000000000001,
+      "name": "Area",
+      "components": {
+        "Node": {},
+        "UiClasses": "toast-area",
+        "UiStyleSheets": {
+          "sheets": [
+            {
+              "css": "ui/toast.css",
+              "guid": "ee60ea3c4c0e8be4acda12fbeb5ed81d"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 97000000000002,
+      "name": "Note",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "toast"
+      }
+    },
+    {
+      "id": 97000000000003,
+      "name": "Dot",
+      "parent": 1,
+      "components": {
+        "Node": {},
+        "UiClasses": "toast-dot"
+      }
+    },
+    {
+      "id": 97000000000004,
+      "name": "Message",
+      "parent": 1,
+      "components": {
+        "Text": "Saved",
+        "UiClasses": "toast-text"
+      }
+    }
+  ]
+}

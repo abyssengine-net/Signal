@@ -1,0 +1,89 @@
+{
+  "abyssScene": 14,
+  "ui": {
+    "class": "LevelCard"
+  },
+  "assets": [],
+  "entities": [
+    {
+      "id": 94000000000001,
+      "name": "Card",
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "level",
+        "UiStyleSheets": {
+          "sheets": [
+            {
+              "css": "ui/level-card.css",
+              "guid": "5cf920985b280701e753ce31ba1f1c43"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 94000000000002,
+      "name": "Number",
+      "parent": 0,
+      "components": {
+        "Text": "01",
+        "UiClasses": "level-number"
+      }
+    },
+    {
+      "id": 94000000000003,
+      "name": "Name",
+      "parent": 0,
+      "components": {
+        "Text": "OUTPOST",
+        "UiClasses": "level-name"
+      }
+    },
+    {
+      "id": 94000000000004,
+      "name": "Stars",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "stars"
+      }
+    },
+    {
+      "id": 94000000000005,
+      "name": "Star 1",
+      "parent": 3,
+      "components": {
+        "Node": {},
+        "UiClasses": "star"
+      }
+    },
+    {
+      "id": 94000000000006,
+      "name": "Star 2",
+      "parent": 3,
+      "components": {
+        "Node": {},
+        "UiClasses": "star"
+      }
+    },
+    {
+      "id": 94000000000007,
+      "name": "Star 3",
+      "parent": 3,
+      "components": {
+        "Node": {},
+        "UiClasses": "star"
+      }
+    },
+    {
+      "id": 94000000000008,
+      "name": "Lock",
+      "parent": 0,
+      "components": {
+        "Text": "LOCKED",
+        "UiClasses": "lock"
+      }
+    }
+  ]
+}

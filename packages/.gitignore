@@ -6,4 +6,3 @@
 
 # The engine's packages as they were installed: settings/packages.json lists them, and every
 # build puts them back from the registry. A package with a file changed is kept in git.
-/abyss.physics2d/

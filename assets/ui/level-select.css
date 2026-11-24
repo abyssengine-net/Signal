@@ -1,0 +1,32 @@
+/* Level Select: a grid of cards, each a document of its own (level-card.ui) added by the code. As
+   the panel opens they slide in from the left one after another; this sheet says where each card
+   goes, and the card's own sheet how it looks. */
+
+.levels-card {
+    width: 1300px;
+}
+
+.level-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 24px;
+    row-gap: 24px;
+}
+
+.overlay.open .level-grid > .level {
+    animation: arrive 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.overlay.open .level-grid > .level:nth-child(1) { animation-delay: 0.08s; }
+.overlay.open .level-grid > .level:nth-child(2) { animation-delay: 0.12s; }
+.overlay.open .level-grid > .level:nth-child(3) { animation-delay: 0.16s; }
+.overlay.open .level-grid > .level:nth-child(4) { animation-delay: 0.20s; }
+.overlay.open .level-grid > .level:nth-child(5) { animation-delay: 0.24s; }
+.overlay.open .level-grid > .level:nth-child(6) { animation-delay: 0.28s; }
+.overlay.open .level-grid > .level:nth-child(7) { animation-delay: 0.32s; }
+.overlay.open .level-grid > .level:nth-child(8) { animation-delay: 0.36s; }
+
+@keyframes arrive {
+    from { opacity: 0; translate: -40px 0px; }
+}

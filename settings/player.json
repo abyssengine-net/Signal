@@ -1,0 +1,14 @@
+{
+  "abyssPlayer": 1,
+  "company": "Null Software",
+  "product": "SIGNAL",
+  "version": "0.1.0",
+  "copyright": "(c) Null Software LLC",
+  "identifier": "net.nullsoftware.signal",
+  "window": {
+    "fullscreen": "windowed",
+    "width": 1280,
+    "height": 720,
+    "resizable": true
+  }
+}

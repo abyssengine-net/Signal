@@ -1,0 +1,719 @@
+{
+  "abyssScene": 14,
+  "ui": {
+    "class": "SettingsPanel"
+  },
+  "assets": [],
+  "entities": [
+    {
+      "id": 92000000000001,
+      "name": "Overlay",
+      "components": {
+        "Node": {},
+        "UiClasses": "overlay settings",
+        "UiStyleSheets": {
+          "sheets": [
+            {
+              "css": "ui/settings-panel.css",
+              "guid": "7bb063efc92cd206c96d9b3f84d6ede1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 92000000000002,
+      "name": "Backdrop",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "backdrop"
+      }
+    },
+    {
+      "id": 92000000000003,
+      "name": "Card",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "card settings-card"
+      }
+    },
+    {
+      "id": 92000000000004,
+      "name": "Heading",
+      "parent": 2,
+      "components": {
+        "Text": "SETTINGS",
+        "UiClasses": "card-title"
+      }
+    },
+    {
+      "id": 92000000000005,
+      "name": "Tabs",
+      "parent": 2,
+      "components": {
+        "Node": {},
+        "UiClasses": "tabs on-audio"
+      }
+    },
+    {
+      "id": 92000000000006,
+      "name": "Audio Tab",
+      "parent": 4,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "tab picked"
+      }
+    },
+    {
+      "id": 92000000000007,
+      "name": "Audio Tab Label",
+      "parent": 5,
+      "components": {
+        "Text": "AUDIO",
+        "UiClasses": "button-label"
+      }
+    },
+    {
+      "id": 92000000000008,
+      "name": "Video Tab",
+      "parent": 4,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "tab"
+      }
+    },
+    {
+      "id": 92000000000009,
+      "name": "Video Tab Label",
+      "parent": 7,
+      "components": {
+        "Text": "VIDEO",
+        "UiClasses": "button-label"
+      }
+    },
+    {
+      "id": 92000000000010,
+      "name": "Controls Tab",
+      "parent": 4,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "tab"
+      }
+    },
+    {
+      "id": 92000000000011,
+      "name": "Controls Tab Label",
+      "parent": 9,
+      "components": {
+        "Text": "CONTROLS",
+        "UiClasses": "button-label"
+      }
+    },
+    {
+      "id": 92000000000012,
+      "name": "Marker",
+      "parent": 4,
+      "components": {
+        "Node": {},
+        "UiClasses": "tab-marker"
+      }
+    },
+    {
+      "id": 92000000000013,
+      "name": "Pages",
+      "parent": 2,
+      "components": {
+        "Node": {},
+        "UiClasses": "pages"
+      }
+    },
+    {
+      "id": 92000000000014,
+      "name": "Audio Page",
+      "parent": 12,
+      "components": {
+        "Node": {},
+        "UiClasses": "page shown"
+      }
+    },
+    {
+      "id": 92000000000015,
+      "name": "Music Row",
+      "parent": 13,
+      "components": {
+        "Node": {},
+        "UiClasses": "setting"
+      }
+    },
+    {
+      "id": 92000000000016,
+      "name": "Music Text",
+      "parent": 14,
+      "components": {
+        "Text": "Music",
+        "UiClasses": "setting-label"
+      }
+    },
+    {
+      "id": 92000000000017,
+      "name": "Music Volume",
+      "parent": 14,
+      "components": {
+        "Node": {},
+        "Slider": {},
+        "SliderValue": 0.8,
+        "UiClasses": "slider"
+      }
+    },
+    {
+      "id": 92000000000018,
+      "name": "Music Volume Rail",
+      "parent": 16,
+      "components": {
+        "Node": {},
+        "UiClasses": "slider-rail"
+      }
+    },
+    {
+      "id": 92000000000019,
+      "name": "Music Volume Track",
+      "parent": 16,
+      "components": {
+        "Node": {},
+        "UiClasses": "slider-track"
+      }
+    },
+    {
+      "id": 92000000000020,
+      "name": "Music Volume Handle",
+      "parent": 18,
+      "components": {
+        "Node": {},
+        "SliderThumb": {},
+        "UiClasses": "slider-handle"
+      }
+    },
+    {
+      "id": 92000000000021,
+      "name": "Effects Row",
+      "parent": 13,
+      "components": {
+        "Node": {},
+        "UiClasses": "setting"
+      }
+    },
+    {
+      "id": 92000000000022,
+      "name": "Effects Text",
+      "parent": 20,
+      "components": {
+        "Text": "Sound effects",
+        "UiClasses": "setting-label"
+      }
+    },
+    {
+      "id": 92000000000023,
+      "name": "Effects Volume",
+      "parent": 20,
+      "components": {
+        "Node": {},
+        "Slider": {},
+        "SliderValue": 0.6,
+        "UiClasses": "slider"
+      }
+    },
+    {
+      "id": 92000000000024,
+      "name": "Effects Volume Rail",
+      "parent": 22,
+      "components": {
+        "Node": {},
+        "UiClasses": "slider-rail"
+      }
+    },
+    {
+      "id": 92000000000025,
+      "name": "Effects Volume Track",
+      "parent": 22,
+      "components": {
+        "Node": {},
+        "UiClasses": "slider-track"
+      }
+    },
+    {
+      "id": 92000000000026,
+      "name": "Effects Volume Handle",
+      "parent": 24,
+      "components": {
+        "Node": {},
+        "SliderThumb": {},
+        "UiClasses": "slider-handle"
+      }
+    },
+    {
+      "id": 92000000000027,
+      "name": "Play Music",
+      "parent": 13,
+      "components": {
+        "Node": {},
+        "Checkbox": {},
+        "UiClasses": "toggle"
+      }
+    },
+    {
+      "id": 92000000000028,
+      "name": "Play Music Label",
+      "parent": 26,
+      "components": {
+        "Text": "Play music in menus",
+        "UiClasses": "toggle-label"
+      }
+    },
+    {
+      "id": 92000000000029,
+      "name": "Play Music Box",
+      "parent": 26,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-box"
+      }
+    },
+    {
+      "id": 92000000000030,
+      "name": "Play Music Knob",
+      "parent": 28,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-knob"
+      }
+    },
+    {
+      "id": 92000000000031,
+      "name": "Video Page",
+      "parent": 12,
+      "components": {
+        "Node": {},
+        "UiClasses": "page"
+      }
+    },
+    {
+      "id": 92000000000032,
+      "name": "Quality Row",
+      "parent": 30,
+      "components": {
+        "Node": {},
+        "UiClasses": "setting"
+      }
+    },
+    {
+      "id": 92000000000033,
+      "name": "Quality Text",
+      "parent": 31,
+      "components": {
+        "Text": "Quality",
+        "UiClasses": "setting-label"
+      }
+    },
+    {
+      "id": 92000000000034,
+      "name": "Quality",
+      "parent": 31,
+      "components": {
+        "Node": {},
+        "UiDropdown": {
+          "picked": 2,
+          "opens": "Auto"
+        },
+        "UiClasses": "dropdown"
+      }
+    },
+    {
+      "id": 92000000000035,
+      "name": "Quality Label",
+      "parent": 33,
+      "components": {
+        "Text": "High",
+        "UiDropdownLabel": {},
+        "UiClasses": "dropdown-label"
+      }
+    },
+    {
+      "id": 92000000000036,
+      "name": "Quality Arrow",
+      "parent": 33,
+      "components": {
+        "Node": {},
+        "UiClasses": "dropdown-arrow"
+      }
+    },
+    {
+      "id": 92000000000037,
+      "name": "Quality List",
+      "parent": 33,
+      "components": {
+        "Node": {},
+        "ScrollArea": {},
+        "UiDropdownList": {},
+        "UiClasses": "dropdown-list"
+      }
+    },
+    {
+      "id": 92000000000038,
+      "name": "Quality Low",
+      "parent": 36,
+      "components": {
+        "Text": "Low",
+        "UiDropdownOption": {},
+        "UiClasses": "dropdown-option"
+      }
+    },
+    {
+      "id": 92000000000039,
+      "name": "Quality Medium",
+      "parent": 36,
+      "components": {
+        "Text": "Medium",
+        "UiDropdownOption": {},
+        "UiClasses": "dropdown-option"
+      }
+    },
+    {
+      "id": 92000000000040,
+      "name": "Quality High",
+      "parent": 36,
+      "components": {
+        "Text": "High",
+        "UiDropdownOption": {},
+        "UiClasses": "dropdown-option"
+      }
+    },
+    {
+      "id": 92000000000041,
+      "name": "Quality Ultra",
+      "parent": 36,
+      "components": {
+        "Text": "Ultra",
+        "UiDropdownOption": {},
+        "UiClasses": "dropdown-option"
+      }
+    },
+    {
+      "id": 92000000000068,
+      "name": "Frame Rate Row",
+      "parent": 30,
+      "components": {
+        "Node": {},
+        "UiClasses": "setting"
+      }
+    },
+    {
+      "id": 92000000000069,
+      "name": "Frame Rate Text",
+      "parent": 41,
+      "components": {
+        "Text": "Frame rate",
+        "UiClasses": "setting-label"
+      }
+    },
+    {
+      "id": 92000000000070,
+      "name": "Frame Rate",
+      "parent": 41,
+      "components": {
+        "Node": {},
+        "UiDropdown": {
+          "picked": 0,
+          "opens": "Auto"
+        },
+        "UiClasses": "dropdown"
+      }
+    },
+    {
+      "id": 92000000000071,
+      "name": "Frame Rate Label",
+      "parent": 43,
+      "components": {
+        "Text": "60 fps",
+        "UiDropdownLabel": {},
+        "UiClasses": "dropdown-label"
+      }
+    },
+    {
+      "id": 92000000000072,
+      "name": "Frame Rate Arrow",
+      "parent": 43,
+      "components": {
+        "Node": {},
+        "UiClasses": "dropdown-arrow"
+      }
+    },
+    {
+      "id": 92000000000073,
+      "name": "Frame Rate List",
+      "parent": 43,
+      "components": {
+        "Node": {},
+        "ScrollArea": {},
+        "UiDropdownList": {},
+        "UiClasses": "dropdown-list"
+      }
+    },
+    {
+      "id": 92000000000074,
+      "name": "Frame Rate Option",
+      "parent": 46,
+      "components": {
+        "Text": "60 fps",
+        "UiDropdownOption": {},
+        "UiClasses": "dropdown-option"
+      }
+    },
+    {
+      "id": 92000000000042,
+      "name": "Fullscreen",
+      "parent": 30,
+      "components": {
+        "Node": {},
+        "Checkbox": {},
+        "UiClasses": "toggle"
+      }
+    },
+    {
+      "id": 92000000000043,
+      "name": "Fullscreen Label",
+      "parent": 48,
+      "components": {
+        "Text": "Fullscreen",
+        "UiClasses": "toggle-label"
+      }
+    },
+    {
+      "id": 92000000000044,
+      "name": "Fullscreen Box",
+      "parent": 48,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-box"
+      }
+    },
+    {
+      "id": 92000000000045,
+      "name": "Fullscreen Knob",
+      "parent": 50,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-knob"
+      }
+    },
+    {
+      "id": 92000000000046,
+      "name": "Reduce Motion",
+      "parent": 30,
+      "components": {
+        "Node": {},
+        "Checkbox": {},
+        "UiClasses": "toggle"
+      }
+    },
+    {
+      "id": 92000000000047,
+      "name": "Reduce Motion Label",
+      "parent": 52,
+      "components": {
+        "Text": "Reduce motion",
+        "UiClasses": "toggle-label"
+      }
+    },
+    {
+      "id": 92000000000048,
+      "name": "Reduce Motion Box",
+      "parent": 52,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-box"
+      }
+    },
+    {
+      "id": 92000000000049,
+      "name": "Reduce Motion Knob",
+      "parent": 54,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-knob"
+      }
+    },
+    {
+      "id": 92000000000050,
+      "name": "Controls Page",
+      "parent": 12,
+      "components": {
+        "Node": {},
+        "UiClasses": "page"
+      }
+    },
+    {
+      "id": 92000000000051,
+      "name": "Speed Row",
+      "parent": 56,
+      "components": {
+        "Node": {},
+        "UiClasses": "setting"
+      }
+    },
+    {
+      "id": 92000000000052,
+      "name": "Speed Text",
+      "parent": 57,
+      "components": {
+        "Text": "Camera speed",
+        "UiClasses": "setting-label"
+      }
+    },
+    {
+      "id": 92000000000053,
+      "name": "Camera Speed",
+      "parent": 57,
+      "components": {
+        "Node": {},
+        "Slider": {},
+        "SliderValue": 0.5,
+        "UiClasses": "slider"
+      }
+    },
+    {
+      "id": 92000000000054,
+      "name": "Camera Speed Rail",
+      "parent": 59,
+      "components": {
+        "Node": {},
+        "UiClasses": "slider-rail"
+      }
+    },
+    {
+      "id": 92000000000055,
+      "name": "Camera Speed Track",
+      "parent": 59,
+      "components": {
+        "Node": {},
+        "UiClasses": "slider-track"
+      }
+    },
+    {
+      "id": 92000000000056,
+      "name": "Camera Speed Handle",
+      "parent": 61,
+      "components": {
+        "Node": {},
+        "SliderThumb": {},
+        "UiClasses": "slider-handle"
+      }
+    },
+    {
+      "id": 92000000000057,
+      "name": "Vibration",
+      "parent": 56,
+      "components": {
+        "Node": {},
+        "Checkbox": {},
+        "UiClasses": "toggle"
+      }
+    },
+    {
+      "id": 92000000000058,
+      "name": "Vibration Label",
+      "parent": 63,
+      "components": {
+        "Text": "Vibration",
+        "UiClasses": "toggle-label"
+      }
+    },
+    {
+      "id": 92000000000059,
+      "name": "Vibration Box",
+      "parent": 63,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-box"
+      }
+    },
+    {
+      "id": 92000000000060,
+      "name": "Vibration Knob",
+      "parent": 65,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-knob"
+      }
+    },
+    {
+      "id": 92000000000061,
+      "name": "Invert Y",
+      "parent": 56,
+      "components": {
+        "Node": {},
+        "Checkbox": {},
+        "UiClasses": "toggle"
+      }
+    },
+    {
+      "id": 92000000000062,
+      "name": "Invert Y Label",
+      "parent": 67,
+      "components": {
+        "Text": "Invert camera up and down",
+        "UiClasses": "toggle-label"
+      }
+    },
+    {
+      "id": 92000000000063,
+      "name": "Invert Y Box",
+      "parent": 67,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-box"
+      }
+    },
+    {
+      "id": 92000000000064,
+      "name": "Invert Y Knob",
+      "parent": 69,
+      "components": {
+        "Node": {},
+        "UiClasses": "toggle-knob"
+      }
+    },
+    {
+      "id": 92000000000065,
+      "name": "Footer",
+      "parent": 2,
+      "components": {
+        "Node": {},
+        "UiClasses": "card-footer"
+      }
+    },
+    {
+      "id": 92000000000066,
+      "name": "Done",
+      "parent": 71,
+      "components": {
+        "Node": {},
+        "Button": {},
+        "UiClasses": "button"
+      }
+    },
+    {
+      "id": 92000000000067,
+      "name": "Done Label",
+      "parent": 72,
+      "components": {
+        "Text": "DONE",
+        "UiClasses": "button-label"
+      }
+    }
+  ]
+}

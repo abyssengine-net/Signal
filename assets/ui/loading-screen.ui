@@ -1,0 +1,70 @@
+{
+  "abyssScene": 14,
+  "ui": {
+    "class": "LoadingScreen"
+  },
+  "assets": [],
+  "entities": [
+    {
+      "id": 96000000000001,
+      "name": "Overlay",
+      "components": {
+        "Node": {},
+        "UiClasses": "loading",
+        "UiStyleSheets": {
+          "sheets": [
+            {
+              "css": "ui/loading-screen.css",
+              "guid": "37ae04fdd9640d626c1537dca21563e1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 96000000000002,
+      "name": "Spinner",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "spinner"
+      }
+    },
+    {
+      "id": 96000000000003,
+      "name": "Loading Text",
+      "parent": 0,
+      "components": {
+        "Text": "LOADING",
+        "UiClasses": "loading-text"
+      }
+    },
+    {
+      "id": 96000000000004,
+      "name": "Level Name",
+      "parent": 0,
+      "components": {
+        "Text": "OUTPOST",
+        "UiClasses": "loading-level"
+      }
+    },
+    {
+      "id": 96000000000005,
+      "name": "Bar",
+      "parent": 0,
+      "components": {
+        "Node": {},
+        "UiClasses": "bar"
+      }
+    },
+    {
+      "id": 96000000000006,
+      "name": "Fill",
+      "parent": 4,
+      "components": {
+        "Node": {},
+        "UiClasses": "bar-fill"
+      }
+    }
+  ]
+}

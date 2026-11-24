@@ -1,0 +1,199 @@
+/* The title screen: a dark grid with a sweep passing down it, the game's name sliding in from the
+   left, and its menu's lines sliding in after it, one after another. While a panel is open over it,
+   the screen has the class "covered": the menu slides away and is hidden once it has, so keys and a
+   gamepad stay in the panel. */
+
+@font-face { font-family: "Chakra Petch Bold"; src: url("/fonts/ChakraPetch/ChakraPetch-Bold.ttf"); }
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    row-gap: 72px;
+    padding-left: 220px;
+    overflow: clip;
+    background: linear-gradient(to bottom, #111a24, #0a0f15);
+}
+
+/* The scenery, drawn by shapes: a faint grid, a line that sweeps down it for ever, and a bracket at
+   each corner of the screen. */
+
+.grid {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+}
+
+.grid-line {
+    background-color: #ffffff05;
+}
+
+.grid-down {
+    top: 0px;
+    width: 1px;
+    height: 100%;
+}
+
+.grid-across {
+    left: 0px;
+    width: 100%;
+    height: 1px;
+}
+
+.sweep {
+    position: absolute;
+    left: 0px;
+    top: -220px;
+    width: 100%;
+    height: 220px;
+    border-bottom-width: 2px;
+    border-color: #ffb5472e;
+    animation: sweep 7s linear infinite;
+}
+
+@keyframes sweep {
+    from { translate: 0px 0px; }
+    to { translate: 0px 1320px; }
+}
+
+.corner {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border-color: #ffb54766;
+}
+
+.corner-top-left {
+    left: 48px;
+    top: 48px;
+    border-left-width: 3px;
+    border-top-width: 3px;
+}
+
+.corner-top-right {
+    right: 48px;
+    top: 48px;
+    border-right-width: 3px;
+    border-top-width: 3px;
+}
+
+.corner-bottom-left {
+    left: 48px;
+    bottom: 48px;
+    border-left-width: 3px;
+    border-bottom-width: 3px;
+}
+
+.corner-bottom-right {
+    right: 48px;
+    bottom: 48px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+}
+
+/* The game's name slides in from the left, its amber rule drawn out from the left after it. */
+
+.title-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 18px;
+    animation: slide-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes slide-in {
+    from { opacity: 0; translate: -80px 0px; }
+}
+
+.title {
+    font-family: "Chakra Petch Bold";
+    font-size: 168px;
+    letter-spacing: 24px;
+    color: #ffffff;
+}
+
+.rule {
+    width: 280px;
+    height: 8px;
+    background-color: #ffb547;
+    transform-origin: left;
+    animation: draw 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+}
+
+@keyframes draw {
+    from { scale: 0 1; }
+}
+
+.tagline {
+    font-size: 30px;
+    letter-spacing: 8px;
+    color: #6f8196;
+}
+
+/* The menu's lines slide in one after another, each a little later than the one above. They only
+   start from the left: the hover and the press are the theme's, once they have arrived. */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    width: 640px;
+    transition: opacity 0.18s, translate 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.22s;
+}
+
+.menu > .button {
+    animation: slide-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.menu > .button:nth-child(1) { animation-delay: 0.35s; }
+.menu > .button:nth-child(2) { animation-delay: 0.42s; }
+.menu > .button:nth-child(3) { animation-delay: 0.49s; }
+.menu > .button:nth-child(4) { animation-delay: 0.56s; }
+
+.screen.covered .menu {
+    opacity: 0;
+    translate: -60px 0px;
+    visibility: hidden;
+}
+
+/* A status line at the bottom left, its light blinking, and the credit at the bottom right. */
+
+.status {
+    position: absolute;
+    left: 140px;
+    bottom: 64px;
+    display: flex;
+    align-items: center;
+    column-gap: 16px;
+}
+
+.status-dot {
+    width: 14px;
+    height: 14px;
+    background-color: #ffb547;
+    animation: blink 1.2s steps(2) infinite;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: 0.15; }
+}
+
+.status-text {
+    font-size: 24px;
+    letter-spacing: 6px;
+    color: #6f8196;
+}
+
+.credit {
+    position: absolute;
+    right: 140px;
+    bottom: 64px;
+    font-size: 24px;
+    color: #6f819699;
+}

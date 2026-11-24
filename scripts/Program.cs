@@ -1,4 +1,4 @@
-namespace UiTransitions2;
+namespace Signal;
 
 /// <summary>Where the game starts: <c>dotnet run</c> plays it from its folders, the first scene of its build first.</summary>
 public static class Program
