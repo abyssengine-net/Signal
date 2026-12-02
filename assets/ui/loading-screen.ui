@@ -1,7 +1,7 @@
 {
   "abyssScene": 1,
   "ui": {
-    "class": "LoadingScreen"
+    "class": "LoadingScreenView"
   },
   "assets": [],
   "entities": [

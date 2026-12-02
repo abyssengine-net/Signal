@@ -5,7 +5,7 @@ namespace Signal;
 /// sheet fades it in, turns the spinner and fills the bar; here it stands for a load that takes as long
 /// as the bar takes to fill, and a moment more.
 /// </summary>
-partial class LoadingScreen
+partial class LoadingScreenView
 {
     /// <summary>How long a level stands loading: the sheet's bar fills in 2.2 seconds.</summary>
     private static readonly TimeSpan Loading = TimeSpan.FromSeconds(2.6);

@@ -8,13 +8,13 @@ namespace Signal;
 /// class. Escape, or a gamepad's East button, closes the panel that is open, or asks to quit where
 /// none is.
 /// </summary>
-partial class MainMenu
+partial class MainMenuView
 {
-    private SettingsPanel _settings = null!;
-    private LevelSelect _levels = null!;
-    private QuitDialog _quit = null!;
-    private LoadingScreen _loading = null!;
-    private Toast _toast = null!;
+    private SettingsPanelView _settings = null!;
+    private LevelSelectView _levels = null!;
+    private QuitDialogView _quit = null!;
+    private LoadingScreenView _loading = null!;
+    private ToastView _toast = null!;
 
     /// <summary>The panel open over the menu, and the button that opened it, which has focus again as it closes.</summary>
     private (IPanel Panel, UiElement From)? _open;
@@ -22,11 +22,11 @@ partial class MainMenu
     partial void OnShown()
     {
         // Added in the order they are drawn: what comes later is drawn over what came before.
-        _settings = Screen.Add<SettingsPanel>();
-        _levels = Screen.Add<LevelSelect>();
-        _quit = Screen.Add<QuitDialog>();
-        _loading = Screen.Add<LoadingScreen>();
-        _toast = Screen.Add<Toast>();
+        _settings = Screen.Add<SettingsPanelView>();
+        _levels = Screen.Add<LevelSelectView>();
+        _quit = Screen.Add<QuitDialogView>();
+        _loading = Screen.Add<LoadingScreenView>();
+        _toast = Screen.Add<ToastView>();
 
         foreach (IPanel panel in new IPanel[] { _settings, _levels, _quit })
         {
@@ -42,7 +42,7 @@ partial class MainMenu
         _quit.Left += () => World.Application.Quit();
     }
 
-    partial void OnPlayClicked() => _ = Load(LevelSelect.Levels[0]);
+    partial void OnPlayClicked() => _ = Load(LevelSelectView.Levels[0]);
 
     partial void OnLevelsClicked() => Open(_levels, Levels);
 

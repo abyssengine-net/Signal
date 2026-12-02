@@ -5,7 +5,7 @@ namespace Signal;
 /// <c>shown</c>, and out again three seconds later. A message shown while one is up replaces it and
 /// stays its own three seconds.
 /// </summary>
-partial class Toast
+partial class ToastView
 {
     /// <summary>How long a message stays.</summary>
     private static readonly TimeSpan Staying = TimeSpan.FromSeconds(3);

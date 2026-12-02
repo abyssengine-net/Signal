@@ -8,10 +8,10 @@ namespace Signal;
 internal readonly record struct LevelInfo(int Number, string Name, int Stars, bool Locked);
 
 /// <summary>
-/// Level Select, <c>ui/level-select.ui</c>: a card for each level, each a <see cref="LevelCard"/>
+/// Level Select, <c>ui/level-select.ui</c>: a card for each level, each a <see cref="LevelCardView"/>
 /// added to the grid as the panel is made. Its sheet deals them in one after another as it opens.
 /// </summary>
-partial class LevelSelect : IPanel
+partial class LevelSelectView : IPanel
 {
     /// <summary>The game's levels.</summary>
     internal static readonly LevelInfo[] Levels =
@@ -32,13 +32,13 @@ partial class LevelSelect : IPanel
     /// <summary>A level that can be played was picked.</summary>
     public event Action<LevelInfo>? Chosen;
 
-    private LevelCard? _first;
+    private LevelCardView? _first;
 
     partial void OnShown()
     {
         foreach (LevelInfo level in Levels)
         {
-            LevelCard card = Grid.Add<LevelCard>();
+            LevelCardView card = Grid.Add<LevelCardView>();
             card.Show(level);
             card.Chosen += picked => Chosen?.Invoke(picked);
             _first ??= card;

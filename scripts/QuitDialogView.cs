@@ -1,7 +1,7 @@
 namespace Signal;
 
 /// <summary>The quit dialog, <c>ui/quit-dialog.ui</c>: Stay closes it, Leave ends the game.</summary>
-partial class QuitDialog : IPanel
+partial class QuitDialogView : IPanel
 {
     /// <inheritdoc/>
     public event Action? Dismissed;

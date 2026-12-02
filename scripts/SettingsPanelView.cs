@@ -9,7 +9,7 @@ namespace Signal;
 /// every move of the game instant, and Frame Rate caps the frames at one of the rates the display
 /// refreshes at, which on a phone has the display refresh at it, or at 30.
 /// </summary>
-partial class SettingsPanel : IPanel
+partial class SettingsPanelView : IPanel
 {
     /// <summary>The class on the tabs for each tab picked, which places the marker.</summary>
     private static readonly string[] Marks = { "on-audio", "on-video", "on-controls" };

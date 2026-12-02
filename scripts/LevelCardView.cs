@@ -5,7 +5,7 @@ namespace Signal;
 /// A locked one is not chosen: it shakes its head, by the class <c>shake</c> for as long as its
 /// animation plays.
 /// </summary>
-partial class LevelCard
+partial class LevelCardView
 {
     /// <summary>How long the sheet's <c>shake</c> animation plays.</summary>
     private static readonly TimeSpan Shaking = TimeSpan.FromSeconds(0.45);
