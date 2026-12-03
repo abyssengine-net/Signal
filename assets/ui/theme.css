@@ -347,3 +347,30 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
 }
+
+/* Sounds: a soft one as the pointer, a key or a gamepad comes onto what can be pressed, and a click
+   as it is pressed, whatever pressed it. The click's rule comes after the other's, so it wins on
+   what is both. A level card and a settings tab are styled in their own sheets; these reach them
+   too. A slider plays no click: it ticks, more quietly, as it passes each of its steps. */
+
+@sound hover { src: url("/audio/ButtonHover.wav"); volume: 0.5; }
+@sound click { src: url("/audio/ButtonClick.wav"); }
+@sound tick { src: url("/audio/ButtonHover.wav"); volume: 0.3; }
+
+.button:hover, .button:focus-visible,
+.toggle:hover, .toggle:focus-visible,
+.slider:hover, .slider:focus-visible,
+.dropdown:hover, .dropdown:focus-visible,
+.dropdown-option:hover, .dropdown-option:focus-visible,
+.level:hover, .level:focus-visible,
+.tab:hover, .tab:focus-visible {
+    sound-enter: hover;
+}
+
+.button:active, .toggle:active, .dropdown:active, .dropdown-option:active, .level:active, .tab:active {
+    sound-enter: click;
+}
+
+.slider {
+    sound-change: tick;
+}
