@@ -1,0 +1,199 @@
+---
+name: abyss-components-and-systems
+description: "Write and fix C# game code for an AbyssEngine game (an engine on Bevy's ECS). Covers [AbyssComponent] structs and their field types, [AbyssSystem] methods and hand-written schedule.Add systems (ref/in read and write access, queries, chunks, filters, resources, commands and StructuralAccess, Fixed and Parallel), plugins ([assembly: AbyssPlugin<T>], IPlugin, ExecuteAlways, EditorOnly) and when they run, flows and hooks, the scripts folder and the AbyssEngine.Sdk project file, building and reloading in the editor, Transform and GlobalTransform, tweens (world.Tween, flow.Tween and the generated Fields keys), FixedList and [AbyssList] lists, FixedText and SharedText, player preferences, layers and LayerMask, GameRandom and Noise, and reading Rust components from the game's rust/ crate. Use when a project's .csproj names AbyssEngine.Sdk, when a build reports ABYSS0xx diagnostics, or when asked to add a component, system, plugin or gameplay behavior to an AbyssEngine game."
+license: MIT OR Apache-2.0
+---
+
+# AbyssEngine game code: components, systems, plugins
+
+A game's state is entities carrying components (plain structs). Behavior is systems that a plugin adds to a schedule. Nothing calls into a component: keep components data only and put every behavior in a system.
+
+## The project
+
+- `<Name>.csproj` is one line, `<Project Sdk="AbyssEngine.Sdk/<version>" />`. Do not add references to the engine or its generators: the SDK brings them, with .NET 10, nullable, unsafe code and implicit usings. `Abyss.Core` is not an implicit using; write `using Abyss.Core;`.
+- C# goes in `scripts/`. Leave `scripts/Program.cs` as the template wrote it: its `Main` must stay `[STAThread]` (`ABYSS028`).
+- Every type must be in the project's root namespace (by default the project's name) or one inside it. A type in the global or another namespace is an error (`ABYSS027`).
+- Check your work with `dotnet build` in the game's folder: the ABYSS diagnostics appear there. It works once an editor has run on the computer.
+- The editor rebuilds and reloads the scripts when its window regains focus after a save, or on **File ▸ Refresh** (Ctrl+R). The scene stays as it was and components keep their values by field name. To rename a field without losing saved values, add `[FormerlySerializedAs("OldName")]`.
+- Every Play loads the C# afresh: statics are back at their initializers and plugin fields start empty. Never carry state between Plays in statics.
+
+## Components
+
+`scripts/Wobble.cs` in a game called `MyGame`. The Project panel's **+ ▸ C# Script** (engine 0.10.1 and later) writes a component of this shape together with `WobbleSystem` (its system `UpdateWobble`) and `WobblePlugin`, and renaming the file renames all of them; Edit ▸ Preferences can make it write the component alone or an empty class instead:
+
+```csharp
+using System.Runtime.InteropServices;
+using Abyss.Core;
+
+namespace MyGame;
+
+[AbyssComponent]
+[StructLayout(LayoutKind.Sequential)]
+public partial struct Wobble
+{
+    [Range(0f, 2f)]
+    [Tooltip("How far up and down it goes, in meters.")]
+    public float Height = 0.5f;          // the initializer is the default for Add Component, spawns and scenes
+
+    [Range(0f, 10f)]
+    public float Speed = 2f;
+
+    [HideInInspector]
+    public float Phase;                  // saved, shown only in the Inspector's Debug view
+}
+```
+
+- `public partial struct` (`ABYSS011`), unmanaged (`ABYSS012`): no `string`, class, array or `List<T>`.
+- Field types: numbers, `bool`, `Vector2/3/4`, enums (`[Flags]` too), nested structs of these, `FixedList8<T>` to `FixedList128<T>`, `FixedText32` to `FixedText256`, `SharedText`, `PrefabRef`, `AssetRef<T>`, `EntityRef`, `FileRef`, `LayerMask`. Others (`char`, `decimal`) are stored but hidden, with warning `ABYSS013`.
+- Text of any length is `SharedText`: make one with `context.Text("...")` or `world.Text(...)`, read it with `TextOf`. Only components and list items may hold one (`ABYSS041`); keep a `string` anywhere else.
+- A list that grows is its own component: `[AbyssList] public partial struct Waypoint { ... }`, taken by a system as `DynamicList<Waypoint>` / `ReadOnlyDynamicList<Waypoint>` and passed `world.List<Waypoint>()`. Prefer a `FixedList` field when there is a maximum.
+- Inspector attributes: `[Range]`, `[Tooltip]`, `[HideInInspector]`, `[ColorUsage]` (a `Vector3`/`Vector4` only), `[FormerlySerializedAs]`, `[SerializeAllFields]` on the struct.
+- A marker component with no fields is a tag: filter on it with `With()`. A component whose fields are all of types the engine cannot describe warns `ABYSS014`.
+- Reach a component with `world.Component<T>()`. The game registers every `[AbyssComponent]` before plugins build. Never call `world.RegisterComponent<T>()` for one: it declares a second component that nothing carries.
+
+## Systems from a method's signature
+
+`scripts/Wobbling.cs`, beside the `Wobble` above:
+
+```csharp
+using System.Runtime.CompilerServices;
+using Abyss.Core;
+using MyGame;                                   // the assembly attribute sits outside the namespace
+
+[assembly: AbyssPlugin<MyGamePlugin>]
+
+namespace MyGame;
+
+public static partial class Wobbling
+{
+    [AbyssSystem]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void Bob(ref Transform transform, ref Wobble wobble, in SystemContext context)
+    {
+        wobble.Phase = (wobble.Phase + (wobble.Speed * context.DeltaTime)) % MathF.Tau;
+        transform.TranslationY = wobble.Height * MathF.Sin(wobble.Phase);
+    }
+}
+
+public sealed class MyGamePlugin : IPlugin
+{
+    public void Build(Schedule schedule)
+    {
+        World world = schedule.World;
+        Wobbling.AddBob(schedule, world.Transform(), world.Component<Wobble>());
+    }
+}
+```
+
+- The generator writes `Add<Method>(schedule, <a type per component, then per resource, in parameter order>, filters, markChanged, structural)` and returns a `SystemId`. Pass `world.Transform()`, `world.GlobalTransform()`, `world.Component<T>()`, `world.List<T>()`, `world.Children()`, `world.Name()`, `world.Resource<T>()`.
+- `ref T` writes, `in T` reads, one entity at a time. `Span<T>` / `ReadOnlySpan<T>` take a whole chunk and you write the loop. Never mix the two forms (`ABYSS005`). Other parameters: `Res<T>`, `ResMut<T>`, `ChildrenView`, `NameView`, `in SystemContext`.
+- The method is `static` (`ABYSS001`), returns `void` (`ABYSS009`), is not generic (`ABYSS007`), and its type and every enclosing type are `partial` (`ABYSS002`). Name each component only once in a signature (`ABYSS003`). Take at least one component or resource (`ABYSS008`).
+- Keep `[MethodImpl(MethodImplOptions.AggressiveInlining)]` on every per-entity system. Without it, the system runs 3-5x slower (`ABYSS010`).
+- `[AbyssSystem(Fixed = true)]` runs at the fixed step (physics and anything pushing it). `Name = "..."` sets the name the Logs panel and Profiler show.
+
+## Systems by hand: entity ids, commands, filters
+
+The generated form gives no entity ids. To despawn, spawn or otherwise use ids, write the system with `schedule.Add(name, terms, [filters,] [resources,] body, markChanged, structural)`. Columns are numbered in the order of the terms:
+
+```csharp
+ComponentType<Health> health = world.Component<Health>();
+
+schedule.Add("Remove the dead", [health.Read()], static context =>
+{
+    foreach (Chunk chunk in context.Chunks)
+    {
+        ReadOnlySpan<Health> lives = chunk.GetReadOnlySpan<Health>(0);
+        ReadOnlySpan<ulong> entities = chunk.Entities;
+        for (int row = 0; row < chunk.Count; row++)
+        {
+            if (lives[row].Current <= 0)
+            {
+                context.Commands.Despawn(entities[row]);
+            }
+        }
+    }
+}, structural: StructuralAccess.None.AndDespawn);
+```
+
+- An entity is a `ulong`. `term.Write()` columns come from `chunk.GetSpan<T>(i)` and `term.Read()` columns from `chunk.GetReadOnlySpan<T>(i)`. Asking for a writable span of a read column throws. Declared access is trusted, so declare exactly what the body touches.
+- Change what exists only through `context.Commands`, and declare it in `structural:`: `StructuralAccess.Using(archetype)` (spawn, add or remove those components), `.AndDespawn`, `.AndInstantiate`, `.AndReparent`, `.AndSetName`, `.AndAnimate`. Anything undeclared throws at the call. Make archetypes once in `Build`: `world.CreateArchetype(world.Transform(), world.GlobalTransform(), world.Component<Spark>())`.
+- Commands apply after every system has run, so new entities show up next frame. Spawned components start zeroed or at their initializers. A zeroed `Transform` has zero scale: fill spawn batches with `Transform.Identity`.
+- Never call `world.AddComponent`, `world.SetLayer`, `world.SetActive` and the like inside a system. They move rows and make the chunks stale. Call them from a flow or a hook.
+- Filters narrow without a column: `schedule.Add("Move", [t.Write()], [player.With(), enemy.Without()], body)`, or `filters: [...]` on a generated `Add`. C# has no changed/added filter: mark new things with a component and remove it once handled.
+- Never pass `markChanged: false` to a system that writes `Transform`. It stops moving after the first frame.
+- Systems run in the order they are added. Use `schedule.RunBefore(first, second)` when it matters. Fixed systems are ordered among themselves through `schedule.Fixed`.
+- `Parallel = true` (or `context.ForEachChunkParallel`) splits a loop across cores. It cannot write resources (`ABYSS016`), must touch a component (`ABYSS017`), and cannot use `Commands`, `Gizmos`, `Input`, `Text`, `Assets`, `Services` and the like (`ABYSS018`). It only pays off over thousands of entities.
+- Resources: an unmanaged struct (no `SharedText`, `ABYSS041`). Call `world.RegisterResource<T>()` and `world.InsertResource(type)` in `Build`, read it with `Res<T>` and write it with `ResMut<T>` (`.Value`), or by hand with `score.Write()` in the resource terms and `context.ResourceMut<T>(0)`. A resource-only system runs once a frame.
+- A system cannot `await`. Use a flow (`schedule.AddFlow("Name", static async flow => { await flow.Seconds(2f); ... })`) or the `IPlugin` hooks `BeforeFirstScene`, `Started` and `Stopping`. Code there runs between frames and may change the world directly.
+- A flow's waits (`NextFrame`, `Seconds`, `Until`, `Loaded`, `Tween` and the rest) return `ValueTask`, which the engine reuses: await each exactly once, never twice or after reading it (CA2012). To wait for two at once, start both and then await each; `Task.WhenAll` needs `.AsTask()`.
+- Never block on a task with `.Result`, `.Wait()`, `GetAwaiter().GetResult()`, `Task.WaitAll` or `Task.WaitAny` (`ABYSS044`). Code after an `await` resumes on the engine thread, so a task that awaits anything never finishes while that thread waits for it, and the game freezes. `await` the task instead. A lambda passed to `Task.Run` runs on another thread and may block.
+- Load assets by the generated keys (`Addresses.*`), never by a string (`ABYSS026`).
+
+## Plugins and when they run
+
+- A plugin is a class implementing `IPlugin` with a parameterless constructor, named once per assembly with `[assembly: AbyssPlugin<T>]`. Unnamed plugins never run: the engine does not search for them.
+- `Build` runs each time the game starts playing: in the built game, and at every Play in the editor.
+- Unmarked: runs only while playing. `[ExecuteAlways]`: also runs while the scene is edited, and changes it makes there are saved with the scene. Check `world.GameMode == GameMode.Playing` for anything that should happen only in play. `[EditorOnly]`: the editor builds and runs it and a built game never does. Use it for `context.Gizmos` drawn over the Scene panel and `context.Selection`.
+- An importer of a kind of file: `[Imports(".fnt", Version = 1)] public sealed class X : FileImporter<XSettings>` with `Import(ImportContext context, in XSettings settings)`, its settings an `[ImportSettings] public partial struct` the file's Inspector shows. The editor imports each such file as it changes, and a build packs what it made. `context.ReadText()`, `context.Beside("page.png")` (read beside it, and imported again when it changes), `context.AddFont("Font", imageFont)` makes a font from letter pictures (`ImageFont`), named in a sheet by the file's own path. `context.AddImage("Sheet", image)` makes an image (`new ImportedImage(width, height, rgba)` or `ImportedImage.Read(context.Beside("hero.png"))`), its settings on it (`Filter`, `Color`, `PixelsPerUnit`...), `image.Slice("Run0", x, y, w, h)` cutting sprites. `context.AddData("Sword", new Weapon { Damage = 12 })` makes a data asset of a `[DataAsset]` struct, such as one per row of a table: `AssetRef<Weapon>` slots offer it and `context.Assets.Data(...)` reads it. `context.AddSound("Jump", new ImportedSound(44100, 1, samples))` (or `ImportedSound.Read(path)`, with `Compression` and `LoadType` on it) makes a sound a sound's slot offers. `context.AddMesh("Rock", new ImportedMeshData(positions, indices) { Colors = ... })` makes a static mesh (normals worked out if omitted) and `context.AddMaterial("Stone", material)` a material (`new ImportedMaterial()` for the standard one, `.Set(Shaders.Standard.Color, color)`, `.SetTexture(StandardTexture.Color, path)`; or `new ImportedMaterial(Shaders.Voxel)` for a game shader): entities' Mesh and Material slots offer them. `context.AddClip("Walk", clip)` makes an animation clip of an `AnimationClipDocument` (frames, curves and events, as a `.anim` holds; `context.Frame(time, "Sheet", "Run0")` shows the import's own slice), which a controller's state plays. `context.AddPrefab("Level", prefab)` makes a prefab of an `ImportedPrefab("Level")` built like game code: `Spawn(name, parent)`, `Set(entity, component)` (your components, or a `Transform`), `SetMesh`/`SetMaterial`/`SetSprite` (`"#Label"` for the import's own), `Instance(Addresses.Props.Door)`. The editor builds it where your components are; scenes and `LoadPrefab` use it as any prefab. Each output is `file#label`; the first is also the file's own path. No skinned meshes; never for an extension the engine reads itself.
+- Packages' plugins build before the game's. Within an assembly `[ExecuteAlways]` plugins come first and the rest have no promised order. If one plugin needs another first, build it with `schedule.AddPlugin(new Other())` and do not also name `Other` in an assembly attribute, or it is built twice.
+
+## Transforms
+
+- `Transform` is Bevy's: `Translation` and `Scale` are `Vector3`, `Rotation` a `Quaternion` (engine 0.10 and later), and `TranslationX`, `RotationX`, `ScaleX` and the rest set one part. `transform.Translation += direction * speed * context.DeltaTime;` works. Its default value is not the identity; `Transform.Identity` is.
+- `GlobalTransform` (world position) is read-only and holds the end of last frame. To see this frame's writes, add `schedule.AddHosted(EngineSystems.ResolveTransforms)` between the systems, which recomputes the whole hierarchy.
+- Parents change only through `context.Commands.SetParent(child, parent)` / `ClearParent` with `.AndReparent`. Between frames, use `world.ReadTransform(e)` / `world.WriteTransform(e, t)`.
+
+## Tweens
+
+- To move a value to a target over time, use a tween rather than a lerp in a system: `world.Tween(door, Fields.Transform.Translation, to: open, seconds: 0.4f, ease: Ease.OutCubic)` between frames, `await flow.Tween(...)` in a flow (true once it got there, false if stopped or replaced), or `context.Commands.Tween(...)` in a system declared with `StructuralAccess.None.AndAnimate`.
+- `Fields` is generated and typed: the engine's (`Transform`, `Sprite.Color`, the lights, the UI's colors, `UiTransform`, `UiOpacity`, `BackdropFilter`, `Node` lengths as `UiLength.Px(...)` or `UiLength.Percent(...)`) and the game's own components' number, `Vector2/3/4` and `Quaternion` fields (`Fields.Wobble.Offset`), and the same fields of the components of the packages the game uses, always under the component's full name (`Fields.Abyss.Physics2D.Rigidbody2D.LinearVelocity`). `to` must have the field's type. There is no string form.
+- Options: `delay`, `loops` (`Loops.Forever`), `pingPong`, `unscaled` (keeps going while paused), `from`. The value stays where the tween leaves it.
+- A tween also moves a material's value: `world.Tween(material, Shaders.Glow.Speed, to: 6f, seconds: 0.5f)`, or the Standard material's by `Shaders.Standard` (`Color`, `Emissive`, `Metallic`, `Roughness`, `Reflectance`, `AlphaCutoff`, `Tiling`, `Offset`). It changes the material itself, for everything drawn with it: to tween one entity alone, give it `context.Assets.CopyMaterial(...)` first. Stop in the editor puts every material back.
+- A tween replaces the one already moving its value, and the same tween asked again carries on, so a system can ask for it every frame with no "already started" check. A tween wins over a clip on the same value. `world.StateOf(id)`, `StopTween(id)`, `CompleteTween(id)` and `StopTweens(entity)` check and end them.
+
+## Preferences, layers, random
+
+- Per-player settings: `[Preferences("graphics")] public sealed partial class GraphicsSettings { ... }` with a parameterless constructor (`ABYSS019`) and members of kept types (`ABYSS020` otherwise). Use `world.Preferences.Load<T>()`, `Save(value)`, the shared `Use<T>()` and `SaveUsed()`. They touch the disk, so call them from hooks, flows or UI handlers, never every frame. Project-wide values are `[ProjectSettings]` structs instead.
+- A player's private settings (an account's sign-in, a session token): `[Preferences("auth", Protected = true)]`, used exactly as any other class. The engine encrypts the file and the platform keeps its key (DPAPI, Keychain, Android keystore); `world.Preferences.IsProtected` is false on Linux, in a browser, in the editor, and for a Mac game signed ad hoc rather than by a team, where the key is in the player's folder. Never write a key in code for these, and never put the game's own server keys in a client.
+- To stop players reading or editing a file the game writes (a save, a replay), encrypt it: `EncryptionKey.FromSecret("...")` once, then `File.WriteAllBytes(path, Encryption.Encrypt(bytes, key))`, and `Encryption.TryDecrypt(File.ReadAllBytes(path), key, out byte[]? data)` (false for an edited file or another key) or `Decrypt`/`DecryptText` (throws `InvalidDataException`). It works in a browser too; never use `System.Security.Cryptography`, which throws there. Never encrypt `[Preferences]` files by hand.
+- Layers are named in `settings/layers.json`, and the build writes `Layers.Player`-style constants. Use `LayerMask.Of(Layers.Player)`, and `world.SetLayer(e, layer)` / `world.LayerOf(e)` outside systems. There are no tags: use a marker component and `With()`.
+- `GameRandom` is a seeded class (`new GameRandom(seed)`, `Range`, `Chance`, `Pick`). It cannot be a component field. Inside parallel slices use `GameRandom.Shared` or the stateless `GameRandom.Hash(seed, x, y, z)`. `Noise` is a value type for smooth noise.
+
+## Multiplayer
+
+- `world.Network.Host()` serves and plays, `Serve()` serves only, `Join("192.168.1.20")` joins; `Stop()` ends it, and the game stops it as it ends. A built game started with `--host`, `--serve` or `--join address` (and `--port`) does so itself before its code runs: do not parse those. To test in the editor, Project Settings > Multiplayer > Players in Play (up to 4) opens a window per other player at Play, connected automatically unless turned off; Simulated Ping / Packet Loss there (or `world.Network.Simulate(seconds, share)`, `--ping ms --loss %`) make the network worse on purpose to test. Servers take UDP players and WebSocket players (same port number, TCP), so browser, desktop and mobile play together; a browser game joins only (Host/Serve throw there), every address over a WebSocket (`wss://` on https pages, which needs a TLS proxy in front of the server); a desktop player may join `ws://host:port`. Everything is encrypted. A server opened with no key takes anyone of the same version; `Serve(key: netKey)` takes only players joining with `Join(address, NetToken.FromBytes(bytes))`, a token the game's backend made with `NetToken.Create(key, TimeSpan.FromMinutes(1), account, data)` for each join (one seat each, refused as `NetLeaveReason.TokenRefused`); the server reads `Server.AccountOf(player)` and `TokenDataOf(player)`. The key never goes in the game players have. On iOS, joining a game on the local network asks the player first (hosting does not); iOS stops the game while it asks and a join waits for the answer; one the system goes on refusing for 30 s of play ends `NetLeaveReason.Unreachable`: tell the player to allow Settings > Privacy & Security > Local Network and offer to retry.
+- A message is a `partial` struct marked `[NetMessage]` (channel `ReliableOrdered` by default, or `Reliable`; `UnreliableSequenced` for state sent again and again, such as positions, as it drops one that arrives after a newer; `Unreliable` for one-offs) holding values only: no `string`, use `FixedText64`. Never put an `EntityRef`, `MeshId` or other `[ProcessLocal]` number in one (warning `ABYSS075`); send a `NetPlayer` or the game's own ids.
+- In a system that is not a parallel one: `context.Network.Server.Received<T>()` gives `Received<T>` with `From`; `Server.Send(player, msg)`, `SendToAll(msg, except)`, `Joined`, `Left`, `Players`, `Stats(player)`. `context.Network.Client.Received<T>()`, `Client.Send(msg)`, `IsConnected`, `Player`, `JustDisconnected`, `Stats` (`RoundTripTime` in seconds, `PacketLoss`). Frame systems read each message in the frame it arrived; fixed systems read it once, in the first step after; so never read it in both. A host has both sides, so write server and player code side by side, each behind `IsServer` / `IsClient`.
+- Replication: put **Networked** on a prefab's top entity and mark components to copy `[Replicated]`; instances the server builds while it plays are built on every player and kept as the server has them (top entity's Transform, `Networked`, `[Replicated]` components), despawned with it. `Server.SetOwner(entity, player)` right after `Commands.Instantiate`; a host's own player joins as hosting starts, which can be before the game is ready to build for it, so build for each of `Server.Players` that has nothing yet rather than only for `Joined`; players find theirs by `Networked.Owner == Client.Player` (`world.Networked().Read()`). The server decides: players send input as messages, the server changes the entity; a player's own write lasts until the server's next. Or tick **Owner Moves** on the prefab's Networked (`Networked.OwnerMoves`): the owner moves its own copy in its own systems at once, its Transform goes to the server and on to everyone (trusted: co-op, not competitive). A Networked entity placed in a scene is matched by scene and place on each player that loaded it (nothing built), and despawned with the server's, a late joiner too; players load and unload the scenes the server does (change levels on the server only); a copy's Transform is shown 0.1 s behind the server, smoothed between updates (an `EntityRef` in a replicated component names the player's copy of a networked entity, none for others; `ABYSS076` warns of other local numbers such as a `MeshId`). Only the top entity of an instance is copied unless a child has its own **Networked** too (a turret, a door leaf): then its Transform (local) and `[Replicated]` components are copied, with its own owner; leave Networked off animated bones and decoration. Replication copies state, not each change (a value changed twice between updates arrives once, the newer): tell players of events - a hit, a pickup - with a message, never by a replicated counter or flag they must see every change of.
+
+## Videos
+
+- A **Video Player** plays an `.mp4` (H.264 pictures, AAC sound) into a render texture (`.rtex`, the video's size; Mipmaps on for a surface seen from afar) that a material, a sprite or a UI image shows; its sound plays on its Output bus from where it is, paused with the game. Plays everywhere, through the platform's own decoders: Windows (Media Foundation), macOS and iOS (AVFoundation), Android (MediaCodec), Linux (GStreamer with its libav plugins) and the web (WebCodecs; keep a web game's videos small, as its packs download before it starts).
+- `world.Videos` takes the player's entity: `Play`, `Pause`, `Resume`, `Stop`, `Seek(seconds)`, `StateOf` (`Waiting` until its first picture, `Ended` at its end), `TimeOf`, `LengthOf`, `TrackCountOf`, `TrackOf`. Sound tracks are numbered in the file's order; the file's non-default ones start muted: `SetTrackMuted(player, track, bool)`, `SetTrackVolume`, kept for the player before or while it plays. Sound kept in its own file plays in step with a video: an Audio Source with **Video** set to the player (and **Video Start**), or `world.Videos.AddSound(player, clip, at)`.
+- An **Addressable** video has a key, `Addresses.Cutscenes.Intro`: `world.Videos.Play(player, key)` makes it the player's Video and plays it (forgetting track settings made for another). Its sound tracks have keys under `Tracks`, named by the file's track names (a shared name gets the language or the track number, `Mono3`; none is `Track0`): `SetTrackMuted(player, Addresses.Cutscenes.Intro.Tracks.Music, true)`. A track key on a player showing another video throws. A build stores each video in its pack uncompressed and plays it from there, add-on groups included.
+
+## Rust components (only when needed)
+
+A game may have one Bevy crate in `rust/` (Project panel **+ ▸ Rust Crate**; needs `cargo`), whose plugins are named with `abyss_ffi::plugin!(MyPlugin)`. C# reads its components by name with `world.LayoutOf("Orbit")` and `chunk.GetFieldView<float>(column, layout["radius"])`. Rust cannot see C# components, so declare shared data in Rust. Rust loads only when the editor starts, and Rust statics survive between Plays. Read the Rust page before writing any.
+
+## Manual
+
+- [Entities, components and systems](https://abyssengine.net/docs/manual/concepts/ecs): the model, resources, how a frame runs, commands.
+- [Videos](https://abyssengine.net/docs/manual/graphics/videos): a Video Player, its sound tracks, sound kept apart from a video.
+- [C# in a game](https://abyssengine.net/docs/manual/concepts/csharp): project layout, field types and attributes, the parameter table, plugins, resources, settings, data assets, reloading.
+- [Systems and schedules](https://abyssengine.net/docs/manual/scripting/systems): queries, chunks, filters, ordering, fixed and parallel systems, structural access, spawning, events.
+- [A game's start, flows and services](https://abyssengine.net/docs/manual/scripting/lifecycle): start and stop order, plugin hooks, flows and waits, async rules, services.
+- [Transforms and parents](https://abyssengine.net/docs/manual/scripting/transforms): Transform and GlobalTransform members, ResolveTransforms, parents, children, names.
+- [Tweens](https://abyssengine.net/docs/manual/animation/tweens): parameters, the `Fields` keys, eases, stopping and awaiting.
+- [Lists](https://abyssengine.net/docs/manual/scripting/lists): `[AbyssList]`, `DynamicList<T>` members, lists in spawns and scenes.
+- [Texts](https://abyssengine.net/docs/manual/scripting/texts): `SharedText` vs fixed texts, lifetime, parallel limits.
+- [Player preferences](https://abyssengine.net/docs/manual/scripting/preferences): the folder per platform, kept types, shared copies, raw files.
+- [Servers, players and messages](https://abyssengine.net/docs/manual/multiplayer/messages): hosting, joining, messages and channels, the two sides.
+- [Replication](https://abyssengine.net/docs/manual/multiplayer/replication): networked prefabs, owners, what is copied.
+- [Layers](https://abyssengine.net/docs/manual/scripting/layers): naming layers, `Layers` constants, `LayerMask`, physics matrices.
+- [Noise and random numbers](https://abyssengine.net/docs/manual/scripting/random): `Noise` settings, `GameRandom` members, hashes.
+- [Performance](https://abyssengine.net/docs/manual/scripting/performance): measured costs of system forms, parallel slices, archetypes, spawning.
+- [Components from Rust and Bevy](https://abyssengine.net/docs/manual/scripting/rust-components): layouts, `FieldView<T>`, enums, adding Bevy components.
+- [Rust in a game](https://abyssengine.net/docs/manual/concepts/rust): the crate, plugins, Rust components, limits.
+- [Your first project](https://abyssengine.net/docs/manual/getting-started/first-project): the project folder and editing code with the editor open.
+- Scripting API: [World](https://abyssengine.net/docs/api/abyss.core.world), [Schedule](https://abyssengine.net/docs/api/abyss.core.schedule), [SystemContext](https://abyssengine.net/docs/api/abyss.core.systemcontext), [Chunk](https://abyssengine.net/docs/api/abyss.core.chunk), [CommandBuffer](https://abyssengine.net/docs/api/abyss.core.commandbuffer), [StructuralAccess](https://abyssengine.net/docs/api/abyss.core.structuralaccess), [IPlugin](https://abyssengine.net/docs/api/abyss.core.iplugin), [AbyssSystemAttribute](https://abyssengine.net/docs/api/abyss.core.abysssystemattribute), [AbyssComponentAttribute](https://abyssengine.net/docs/api/abyss.core.abysscomponentattribute), [Transform](https://abyssengine.net/docs/api/abyss.core.transform).
