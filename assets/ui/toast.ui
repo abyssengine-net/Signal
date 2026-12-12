@@ -27,7 +27,8 @@
       "parent": 0,
       "components": {
         "Node": {},
-        "UiClasses": "toast"
+        "UiClasses": "toast",
+        "UiPreviewClasses": "shown"
       }
     },
     {

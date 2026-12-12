@@ -11,6 +11,7 @@
       "components": {
         "Node": {},
         "UiClasses": "overlay settings",
+        "UiPreviewClasses": "open",
         "UiStyleSheets": {
           "sheets": [
             {

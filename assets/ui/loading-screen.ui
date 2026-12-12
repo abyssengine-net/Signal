@@ -11,6 +11,7 @@
       "components": {
         "Node": {},
         "UiClasses": "loading",
+        "UiPreviewClasses": "open",
         "UiStyleSheets": {
           "sheets": [
             {
